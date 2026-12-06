@@ -73,12 +73,12 @@ typslides functions are re-exported: `front-slide`, `title-slide`, `slide`, `foc
 
 | Name                                                                         | Description                                                                              |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `card(title: none, icon: none, fill: c.surface, stroke: c.border, height: auto, body)` | Bordered card with an optional title and icon name. |
-| `note(icon: none, body)`                                                     | Soft blue callout with an accent bar on the left.                                        |
+| `card(title: none, icon: none, tone: "plain", fill: auto, stroke: auto, height: auto, body)` | Bordered card with an optional title and icon name. `tone` is `"plain"` (white), `"soft"` (pale blue) or `"tint"` (light blue); `fill` and `stroke` override it. |
+| `note(icon: none, tone: "soft", body)` | Blue callout with an accent bar on the left. `tone` is `"soft"` (pale blue) or `"tint"` (light blue). |
 | `banner(body, icon: none, size: 16pt)`                                       | Accent bar with white text, for summaries.                                               |
 | `excerpt(body, source: none, size: 15pt)`                                    | Block quote with an optional source line.                                                |
 | `step(title, body: none, fill: c.surface, stroke: c.border, head: c.accent)` | Full-height box for step diagrams in a grid row.                                         |
-| `node(body, tone: "plain", width: 100%, height: auto, size: 15pt)`           | Centred box. `tone` is `"plain"`, `"soft"`, `"accent"` or `"outline"`.                   |
+| `node(body, tone: "plain", width: 100%, height: auto, size: 15pt)`           | Centred box. `tone` is `"plain"`, `"soft"`, `"tint"`, `"accent"` or `"outline"`. |
 | `num-badge(n, radius: 13pt, tone: "accent")`                                 | Numbered circle aligned with the text line.                                              |
 | `side-by-side(..cells, columns: auto, gutter: 14pt)` | Puts blocks in one row at the height of the tallest. `card`, `note`, `excerpt` and `step` fill that height; blocks given a height of their own (such as `node`) keep it. `columns` defaults to equal widths; if given, it needs one entry per block. |
 | `rarr`, `darr`                                                               | Right and down arrows for flow diagrams.                                                 |
@@ -90,7 +90,7 @@ typslides functions are re-exported: `front-slide`, `title-slide`, `slide`, `foc
 
 `ic(name, color: c.accent, size: 1em)` draws an inline icon. Icons are decorative and always sit next to text, so they are tagged as PDF artifacts and skipped by screen readers (PDF/UA-1 asks for alt text on meaningful images and artifact tagging on decorative ones). Do not use an icon as the only carrier of meaning. Available names: `scale`, `school`, `court`, `user`, `users`, `file`, `check`, `x`, `yes`, `no`, `maybe`, `half`, `book`, `shield`, `speech`, `bulb`, `repair`, `cap`, `mail`, `bell`, `globe`, `search`, `lock`, `coin`, `alert`, `eye`, `eyeoff`, `target`, `pen`, `layers`, `arrow`, `down`, `link`, `vote`, `plus`, `ban`.
 
-`c` is a dictionary of colours: `bg`, `surface`, `border`, `border-soft`, `text`, `heading`, `muted`, `subtle`, `accent`, `accent-hover`, `accent-soft`, `accent-light`, `accent-pale`, `dot-muted`, `chip-bg`, `chip-text`. Avoid defining your own `c` after `import *`.
+`c` is a dictionary of colours: `bg`, `surface`, `border`, `border-soft`, `text`, `heading`, `muted`, `subtle`, `accent`, `accent-hover`, `accent-soft`, `accent-tint`, `accent-border`, `accent-light`, `accent-pale`, `dot-muted`, `chip-bg`, `chip-text`. Avoid defining your own `c` after `import *`.
 
 A complete example is in [examples/minimal.typ](examples/minimal.typ).
 

@@ -5,31 +5,58 @@
 #import "icons.typ": ic
 
 // ───────────────────────── 版面元件 ─────────────────────────
-// 一般卡片；height 預設為 auto（依內容），放進 side-by-side 時則撐滿該列高度
-#let card(title: none, icon: none, fill: c.surface, stroke: c.border, height: auto, size: auto, body) = block(
-  width: 100%,
-  ..if height != auto { (height: height) } else { (:) },
-  fill: fill,
-  stroke: 1pt + stroke,
-  radius: 6pt,
-  inset: (x: 11pt, y: 9pt),
-  breakable: false,
-  {
-    // 內層區塊不跟著 side-by-side 撐高
-    set block(height: auto)
-    if title != none {
-      block(below: 0.55em, text(weight: "bold", fill: c.heading)[
-        #if icon != none [#ic(icon) #h(2pt)]#title
-      ])
-    }
-    body
-  },
-)
+// 卡片色調：plain（白底灰框）、soft（極淺藍底）、tint（淺藍底）
+#let _card-tone(tone) = {
+  assert(
+    tone in ("plain", "soft", "tint"),
+    message: "card 的 tone 須為 \"plain\"、\"soft\" 或 \"tint\"",
+  )
+  if tone == "soft" { (fill: c.accent-soft, line: c.accent-border, head: c.accent) } else if tone == "tint" {
+    (fill: c.accent-tint, line: c.accent-border, head: c.accent)
+  } else { (fill: c.surface, line: c.border, head: c.heading) }
+}
 
-// 強調卡片（accent-soft 底、accent 左框）
-#let note(icon: none, body) = block(
+// 一般卡片；fill、stroke 未指定時依 tone 決定
+// height 預設為 auto（依內容），放進 side-by-side 時則撐滿該列高度
+#let card(
+  title: none,
+  icon: none,
+  tone: "plain",
+  fill: auto,
+  stroke: auto,
+  height: auto,
+  size: auto,
+  body,
+) = {
+  let st = _card-tone(tone)
+  block(
+    width: 100%,
+    ..if height != auto { (height: height) } else { (:) },
+    fill: if fill == auto { st.fill } else { fill },
+    stroke: 1pt + if stroke == auto { st.line } else { stroke },
+    radius: 6pt,
+    inset: (x: 11pt, y: 9pt),
+    breakable: false,
+    {
+      // 內層區塊不跟著 side-by-side 撐高
+      set block(height: auto)
+      if title != none {
+        block(below: 0.55em, text(weight: "bold", fill: st.head)[
+          #if icon != none [#ic(icon) #h(2pt)]#title
+        ])
+      }
+      body
+    },
+  )
+}
+
+// 強調卡片（淺藍底、accent 左框）；tone 為 soft（極淺藍，預設）或 tint（淺藍）
+#let note(icon: none, tone: "soft", body) = block(
   width: 100%,
-  fill: c.accent-soft,
+  fill: {
+    assert(tone in ("soft", "tint"), message: "note 的 tone 須為 \"soft\" 或 \"tint\"")
+    if tone == "tint" { c.accent-tint } else { c.accent-soft }
+  },
   stroke: (left: 3pt + c.accent),
   inset: (x: 11pt, y: 8pt),
   radius: (right: 6pt),
@@ -146,15 +173,15 @@
   )
 }
 
-// 色調：plain（白底灰框）、soft（淡藍底）、accent（深藍底白字）、outline（白底灰字）
+// 色調：plain（白底灰框）、soft（淡藍底）、tint（淺藍底淺藍框）、accent（深藍底白字）、outline（白底灰字）
 #let _tone(tone) = {
   assert(
-    tone in ("plain", "soft", "accent", "outline"),
-    message: "tone 須為 \"plain\"、\"soft\"、\"accent\" 或 \"outline\"",
+    tone in ("plain", "soft", "tint", "accent", "outline"),
+    message: "tone 須為 \"plain\"、\"soft\"、\"tint\"、\"accent\" 或 \"outline\"",
   )
   if tone == "accent" { (fill: c.accent, line: c.accent, ink: white) } else if tone == "soft" {
     (fill: c.accent-soft, line: c.accent, ink: c.accent)
-  } else if tone == "outline" { (fill: c.surface, line: c.muted, ink: c.subtle) } else {
+  } else if tone == "tint" { (fill: c.accent-tint, line: c.accent-border, ink: c.accent) } else if tone == "outline" { (fill: c.surface, line: c.muted, ink: c.subtle) } else {
     (fill: c.surface, line: c.border, ink: c.text)
   }
 }

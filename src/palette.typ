@@ -13,6 +13,8 @@
   accent: rgb("#1e3a8a"),
   accent-hover: rgb("#1e40af"),
   accent-soft: rgb("#eff6ff"),
+  accent-tint: rgb("#dbeafe"), // 淺藍底，比 accent-soft 深一階
+  accent-border: rgb("#bfdbfe"), // 淺藍區塊的框線
   accent-light: rgb("#60a5fa"), // 深色模式 --f-accent，作為輔助藍
   accent-pale: rgb("#93c5fd"), // 深色模式 --f-accent-hover
   dot-muted: rgb("#d1d5db"),

@@ -16,14 +16,11 @@
 #title-slide[壹、問題提出]
 
 #slide(title: "卡片與判斷結果")[
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 14pt,
-    align: top,
+  #side-by-side(
     card(title: [爭點], icon: "scale")[
       規範本身是否合憲？#hl[重點]以強調色標示，#case[111憲判2] 標示案名。
     ],
-    card(title: [結論], icon: "court")[
+    card(title: [結論], icon: "court", tone: "tint")[
       #yes[合憲] \
       #no[違憲] \
       #maybe[有爭議] \

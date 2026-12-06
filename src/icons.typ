@@ -43,9 +43,12 @@
   half: "<circle cx='12' cy='12' r='9'/><path d='M12 3a9 9 0 0 0 0 18z' fill='currentColor'/>",
 )
 
+// 圖示一律是裝飾：旁邊必有文字說明，故標為 PDF artifact，讓報讀軟體略過。
+// PDF/UA-1 要求有意義的圖片附替代文字，裝飾性圖片則應標為 artifact。
+// 只包住 ic() 本身，不用全域 `show image`，以免使用者自己的圖片也被略過。
 #let ic(name, color: c.accent, size: 1em) = box(
   baseline: 0.15em,
-  image(
+  pdf.artifact(image(
     bytes(
       "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' color='"
         + color.to-hex()
@@ -57,5 +60,5 @@
     ),
     format: "svg",
     height: size,
-  ),
+  )),
 )

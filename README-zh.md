@@ -60,6 +60,7 @@ typst init @preview/barbet-slides:0.2.1 my-talk
 ## 注意
 
 - **參考文獻路徑：** 套件內函式收到的路徑「字串」，會相對於套件資料夾解析，而非你的簡報檔。因此 `hidden-bibliography` 要傳 `path("…")`（相對於呼叫它的檔案）或 `read(..., encoding: none)` 讀入的位元組；傳字串會直接報錯。
+- **圖示不會被報讀：** `ic()` 的圖示一律標為 PDF artifact（裝飾性圖片），報讀軟體會略過；請確保圖示旁有文字，不要單靠圖示傳達意思。
 - **`c` 會進入你的命名空間：** `import *` 後，簡報內請勿再自行定義 `c`。
 - typslides 版本在 `lib.typ` 與 `src/deck.typ` 兩處釘選，升級時須一併修改。
 

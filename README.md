@@ -88,7 +88,7 @@ typslides functions are re-exported: `front-slide`, `title-slide`, `slide`, `foc
 
 ### Icons and colours
 
-`ic(name, color: c.accent, size: 1em)` draws an inline icon. Available names: `scale`, `school`, `court`, `user`, `users`, `file`, `check`, `x`, `yes`, `no`, `maybe`, `half`, `book`, `shield`, `speech`, `bulb`, `repair`, `cap`, `mail`, `bell`, `globe`, `search`, `lock`, `coin`, `alert`, `eye`, `eyeoff`, `target`, `pen`, `layers`, `arrow`, `down`, `link`, `vote`, `plus`, `ban`.
+`ic(name, color: c.accent, size: 1em)` draws an inline icon. Icons are decorative and always sit next to text, so they are tagged as PDF artifacts and skipped by screen readers (PDF/UA-1 asks for alt text on meaningful images and artifact tagging on decorative ones). Do not use an icon as the only carrier of meaning. Available names: `scale`, `school`, `court`, `user`, `users`, `file`, `check`, `x`, `yes`, `no`, `maybe`, `half`, `book`, `shield`, `speech`, `bulb`, `repair`, `cap`, `mail`, `bell`, `globe`, `search`, `lock`, `coin`, `alert`, `eye`, `eyeoff`, `target`, `pen`, `layers`, `arrow`, `down`, `link`, `vote`, `plus`, `ban`.
 
 `c` is a dictionary of colours: `bg`, `surface`, `border`, `border-soft`, `text`, `heading`, `muted`, `subtle`, `accent`, `accent-hover`, `accent-soft`, `accent-light`, `accent-pale`, `dot-muted`, `chip-bg`, `chip-text`. Avoid defining your own `c` after `import *`.
 

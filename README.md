@@ -73,13 +73,14 @@ typslides functions are re-exported: `front-slide`, `title-slide`, `slide`, `foc
 
 | Name                                                                         | Description                                                                              |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `card(title: none, icon: none, fill: c.surface, stroke: c.border, body)`     | Bordered card with an optional title and icon name.                                      |
+| `card(title: none, icon: none, fill: c.surface, stroke: c.border, height: auto, body)` | Bordered card with an optional title and icon name. |
 | `note(icon: none, body)`                                                     | Soft blue callout with an accent bar on the left.                                        |
 | `banner(body, icon: none, size: 16pt)`                                       | Accent bar with white text, for summaries.                                               |
 | `excerpt(body, source: none, size: 15pt)`                                    | Block quote with an optional source line.                                                |
 | `step(title, body: none, fill: c.surface, stroke: c.border, head: c.accent)` | Full-height box for step diagrams in a grid row.                                         |
 | `node(body, tone: "plain", width: 100%, height: auto, size: 15pt)`           | Centred box. `tone` is `"plain"`, `"soft"`, `"accent"` or `"outline"`.                   |
 | `num-badge(n, radius: 13pt, tone: "accent")`                                 | Numbered circle aligned with the text line.                                              |
+| `side-by-side(..cells, columns: auto, gutter: 14pt)` | Puts blocks in one row at the height of the tallest. `card`, `note`, `excerpt` and `step` fill that height; blocks given a height of their own (such as `node`) keep it. `columns` defaults to equal widths; if given, it needs one entry per block. |
 | `rarr`, `darr`                                                               | Right and down arrows for flow diagrams.                                                 |
 | `timeline(items, date-size: 22pt, size: 14pt)`                               | Evenly spaced timeline; `items` is an array of `(date, title)` or `(date, title, note)`. |
 | `tl-node(date, title, body, result: none, emph: false, height: 6.2cm)`       | Card-style timeline node, for laying out a timeline by hand in a grid.                   |

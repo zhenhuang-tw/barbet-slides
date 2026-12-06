@@ -51,6 +51,7 @@ typst init @preview/barbet-slides:0.2.1 my-talk
 | 文字           | `hl`、`hd`、`case`、`mute`、`small`、`chip`／`achip`                                                           |
 | 判斷結果       | `yes`、`no`、`maybe`、`partly`                                                                                 |
 | 區塊           | `card`、`note`、`banner`、`excerpt`、`step`、`node`、`num-badge`、`rarr`／`darr`、`timeline`、`tl-node`、`src` |
+| 版面           | `side-by-side`（等高並排：同列區塊一律取最高者的高度）                                                         |
 | 圖示與色票     | `ic("名稱")`、`c`（`c.accent`、`c.bg`…）                                                                       |
 | typslides 轉出 | `front-slide`、`title-slide`、`slide`、`focus-slide`、`pause`、`only`、`uncover` 等                            |
 

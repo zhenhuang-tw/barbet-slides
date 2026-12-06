@@ -8,6 +8,6 @@
 #import "src/icons.typ": ic
 #import "src/components.typ": (
   achip, banner, card, case, chip, darr, excerpt, hd, hl, maybe, mute, no, node, note, num-badge, partly, rarr,
-  small, src, step, timeline, tl-node, yes,
+  side-by-side, small, src, step, timeline, tl-node, yes,
 )
 #import "src/deck.typ": deck, hidden-bibliography

@@ -5,15 +5,18 @@
 #import "icons.typ": ic
 
 // ───────────────────────── 版面元件 ─────────────────────────
-// 一般卡片
-#let card(title: none, icon: none, fill: c.surface, stroke: c.border, size: auto, body) = block(
+// 一般卡片；height 預設為 auto（依內容），放進 side-by-side 時則撐滿該列高度
+#let card(title: none, icon: none, fill: c.surface, stroke: c.border, height: auto, size: auto, body) = block(
   width: 100%,
+  ..if height != auto { (height: height) } else { (:) },
   fill: fill,
   stroke: 1pt + stroke,
   radius: 6pt,
   inset: (x: 11pt, y: 9pt),
   breakable: false,
   {
+    // 內層區塊不跟著 side-by-side 撐高
+    set block(height: auto)
     if title != none {
       block(below: 0.55em, text(weight: "bold", fill: c.heading)[
         #if icon != none [#ic(icon) #h(2pt)]#title
@@ -31,7 +34,12 @@
   inset: (x: 11pt, y: 8pt),
   radius: (right: 6pt),
   breakable: false,
-)[#if icon != none [#ic(icon) #h(3pt)]#body]
+  {
+    set block(height: auto)
+    if icon != none [#ic(icon) #h(3pt)]
+    body
+  },
+)
 
 // 標籤
 #let chip(body, fill: c.chip-bg, color: c.chip-text) = box(
@@ -58,6 +66,29 @@
 #let no(body) = [#ic("no", color: c.subtle) #body]
 #let maybe(body) = [#ic("maybe", color: c.muted) #body]
 #let partly(body) = [#ic("half") #body]
+
+// 等高並排：所有區塊排成一列，高度一律取最高者。
+// 未自行指定 height 的區塊（card、note、excerpt 等）會撐滿該高度；
+// 本身已定高的區塊（如 node 的 height: auto）則維持原狀。
+// columns 預設為等寬；自訂時欄數須與區塊數相同。
+#let side-by-side(columns: auto, gutter: 14pt, ..cells) = {
+  let cells = cells.pos()
+  let columns = if columns == auto { (1fr,) * cells.len() } else { columns }
+  assert(
+    type(columns) == array and columns.len() == cells.len(),
+    message: "side-by-side：columns 的欄數須與區塊數相同",
+  )
+  let row(height) = grid(
+    columns: columns,
+    column-gutter: gutter,
+    ..cells.map(cell => block(width: 100%, height: height, {
+      set block(height: 100%) if height != auto
+      cell
+    })),
+  )
+  // 先以自然高度量出整列高度，再以該高度重排
+  layout(region => row(measure(row(auto), width: region.width).height))
+}
 
 // 流程箭頭
 #let rarr = align(center + horizon, ic("arrow", color: c.muted, size: 1.3em))
@@ -166,6 +197,7 @@
   inset: (x: 13pt, y: 8pt),
   breakable: false,
   {
+    set block(height: auto)
     set text(size: size, fill: c.subtle)
     set par(justify: false, leading: 0.6em)
     body

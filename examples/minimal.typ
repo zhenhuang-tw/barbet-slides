@@ -14,8 +14,7 @@
 #title-slide[壹、範例]
 
 #slide(title: "元件示範")[
-  #grid(
-    columns: (1fr, 1fr),
+  #side-by-side(
     gutter: 12pt,
     card(title: [卡片], icon: "scale")[內容 #hl[重點] #chip[標籤]],
     card(title: [判斷], icon: "check")[#yes[通過] \ #no[不通過] \ #maybe[有爭議]],
